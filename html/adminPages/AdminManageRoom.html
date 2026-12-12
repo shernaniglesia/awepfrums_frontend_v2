@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Admin Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="AdminDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="AdminCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="AdminManageUser.html"><i class="fas fa-users"></i>Users</a>
+            <a class="navLink active" href="AdminManageRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="AdminManageRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservation</a>
+            <a class="navLink" href="AdminManageEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="AdminManageEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+            <a class="navLink" href="AdminManageSchedule.html"><i class="fas fa-calendar-week"></i>Schedules</a>
+            <a class="navLink" href="AdminManageSemester.html"><i class="fas fa-calendar-alt"></i>Semesters</a>
+            <a class="navLink" href="AdminManageSubject.html"><i class="fas fa-book"></i>Subjects</a>
+            <a class="navLink" href="AdminManageYearSection.html"><i class="fas fa-layer-group"></i>Year & Sections</a>
+            <a class="navLink" href="AdminActivityLogs.html"><i class="fas fa-clipboard-list"></i>Activity Logs</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'AdminNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="AdminMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AdminChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">Room Management</h2>
+                    <p class="mainContentHeaderSubTitle">Manage classrooms, laboratories, availability statuses, and
+                        archive states.</p>
+                </div>
+                <button class="mainContentButton primary" id="addRoomBtn">＋ Add Room</button>
+            </header>
+            <section class="panel">
+                <div class="filters">
+                    <input id="searchInput" type="search" placeholder="Search room name…">
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="available">AVAILABLE</option>
+                        <option value="maintenance">MAINTENANCE</option>
+                        <option value="unavailable">UNAVAILABLE</option>
+                    </select>
+                    <label for="showArchivedCheck" class="showArchive">
+                        <label for="showArchivedCheck" class="showArchiveLabel">Show Archived</label>
+                        <label for="showArchivedCheck" class="showArchiveCheckContainer">
+                            <input type="checkbox" id="showArchivedCheck" style="width: 13px; height: 13px;">
+                        </label>
+                    </label>
+                    <button class="mainContentButton" id="resetFiltersBtn">Reset</button>
+                </div>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room Name</th>
+                                <th>Status</th>
+                                <th>Archive State</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                            <tr>
+                                <td colspan="5">Loading rooms…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer>
+                    <span id="tableCountInfo"></span>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add / Edit Room Dialog -->
+    <dialog id="roomDialog">
+        <form id="roomForm">
+            <div class="dialoghead">
+                <h2 id="dialogTitle">Add Room</h2>
+                <button type="button" class="x" id="closeDialogBtn">×</button>
+            </div>
+            <input type="hidden" id="roomId">
+            <div class="grid">
+                <label class="wide">Room Name
+                    <input id="roomName" placeholder="e.g., CCS Lab 1 or Room 204" required maxlength="100">
+                </label>
+                <label class="wide">Operational Status
+                    <select id="roomStatus"
+                        style="border: 1px solid #dbe2eb; border-radius: 8px; padding: 0.625rem; font-size: 0.75rem; background: white;">
+                        <option value="available">Available</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+                </label>
+            </div>
+            <div class="buttons">
+                <button type="button" id="cancelDialogBtn" class="mainContentButton">Cancel</button>
+                <button type="submit" class="primary mainContentButton" id="saveRoomBtn">Save Room</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirm Archive / Unarchive Dialog -->
+    <dialog id="confirmDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button type="button" class="x" id="closeConfirmBtn">×</button>
+            </div>
+            <p id="confirmMessage" style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;"></p>
+            <div class="buttons">
+                <button type="button" id="confirmCancelBtn" class="mainContentButton">Cancel</button>
+                <button type="button" class="danger mainContentButton" id="confirmProceedBtn">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script>
+        const state = {
+            rooms: [],
+            search: '',
+            status: '',
+            includeArchived: false,
+            pendingAction: null
+        };
+
+        let activeSemester = null;
+
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function toast(msg, error = false) {
+            const n = document.createElement('div');
+            n.className = 'toast' + (error ? ' error' : '');
+            n.textContent = msg;
+            $('toastRegion').append(n);
+            setTimeout(() => n.remove(), 4000);
+        }
+
+        initProtectedPage('admin', (session) => {
+            loadRooms();
+        });
+
+        // --- FETCH & RENDER ---
+        async function loadRooms() {
+            try {
+                const semRes = await api('/api/semesters/active');
+                activeSemester = semRes.data || [];
+
+                const res = await api(`/api/rooms?includeArchived=${state.includeArchived}`);
+                state.rooms = res.data || [];
+                renderTable();
+            } catch (err) {
+                toast(err.message || 'Failed to load rooms', true);
+                $('roomsTableBody').innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--danger);">Error loading rooms.</td></tr>`;
+            }
+        }
+
+        function renderTable() {
+            const tbody = $('roomsTableBody');
+
+            const filtered = state.rooms.filter(room => {
+                const matchesSearch = room.room_name.toLowerCase().includes(state.search.toLowerCase());
+                const matchesStatus = !state.status || room.status === state.status;
+                return matchesSearch && matchesStatus;
+            });
+
+            $('tableCountInfo').textContent = `Showing ${filtered.length} of ${state.rooms.length} room(s)`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No rooms match your filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(room => {
+                const isArchived = Boolean(room.is_archived);
+                const statusBadgeClass = room.status === 'available' ? 'active' : (room.status === 'maintenance' ? 'restricted' : 'archived');
+                const createdDate = room.created_at ? new Date(room.created_at).toLocaleDateString() : '-';
+
+                const archiveBtn = isArchived
+                    ? `<button class="mainContentButton primary" data-action="unarchive" data-id="${room.id}">Unarchive</button>`
+                    : `<button class="mainContentButton danger" data-action="archive" data-id="${room.id}">Archive</button>`;
+
+                const encodedName = encodeURIComponent(room.room_name);
+                let dataToPass = `roomId=${room.id}&roomName=${encodedName}`;
+                if (activeSemester) {
+                    Object.keys(activeSemester).forEach(key => {
+                        dataToPass += `&${encodeURIComponent(key)}=${encodeURIComponent(activeSemester[key])}`;
+                    });
+                }
+
+                return `
+            <tr>
+                <td><strong>${room.room_name}</strong></td>
+                <td><span class="status ${statusBadgeClass}">${room.status.toUpperCase()}</span></td>
+                <td>
+                    ${isArchived
+                        ? '<span class="status archived">ARCHIVED</span>'
+                        : '<span class="status active">ACTIVE</span>'}
+                </td>
+                <td>${createdDate}</td>
+                <td>
+                    <div class="actions">
+                        <button class="mainContentButton" data-action="edit" data-id="${room.id}">Edit</button>
+                        ${archiveBtn}
+                        <button class="mainContentButton" onclick="window.location.href='AdminManageRoomTimetable.html?${dataToPass}'">Open</button>
+                    </div>
+                </td>
+            </tr>
+        `;
+            }).join('');
+        }
+
+        // --- FILTER LISTENERS ---
+        $('searchInput').oninput = e => {
+            state.search = e.target.value.trim();
+            renderTable();
+        };
+
+        $('statusFilter').onchange = e => {
+            state.status = e.target.value;
+            renderTable();
+        };
+
+        $('showArchivedCheck').onchange = e => {
+            state.includeArchived = e.target.checked;
+            loadRooms();
+        };
+
+        $('resetFiltersBtn').onclick = () => {
+            state.search = '';
+            state.status = '';
+            state.includeArchived = false;
+            $('searchInput').value = '';
+            $('statusFilter').value = '';
+            $('showArchivedCheck').checked = false;
+            loadRooms();
+        };
+
+        // --- DIALOG HANDLERS ---
+        const roomDialog = $('roomDialog');
+        const confirmDialog = $('confirmDialog');
+
+        $('addRoomBtn').onclick = () => {
+            $('dialogTitle').textContent = 'Add Room';
+            $('roomId').value = '';
+            $('roomForm').reset();
+            $('roomStatus').value = 'available';
+            roomDialog.showModal();
+        };
+
+        $('closeDialogBtn').onclick = $('cancelDialogBtn').onclick = () => roomDialog.close();
+
+        function openEditRoomDialog(room) {
+            $('dialogTitle').textContent = 'Edit Room';
+            $('roomId').value = room.id;
+            $('roomName').value = room.room_name;
+            $('roomStatus').value = room.status;
+            roomDialog.showModal();
+        }
+
+        $('roomForm').onsubmit = async e => {
+            e.preventDefault();
+            const id = $('roomId').value;
+            const isEdit = Boolean(id);
+            const saveBtn = $('saveRoomBtn');
+
+            const payload = {
+                room_name: $('roomName').value.trim(),
+                status: $('roomStatus').value
+            };
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                if (isEdit) {
+                    await api(`/api/rooms/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Room updated successfully');
+                } else {
+                    await api('/api/rooms', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Room created successfully');
+                }
+                roomDialog.close();
+                loadRooms();
+            } catch (err) {
+                toast(err.message || 'Failed to save room', true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Room';
+            }
+        };
+
+        // --- TABLE ROW ACTIONS & ARCHIVE CONFIRMATION ---
+        $('roomsTableBody').onclick = e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+
+            const room = state.rooms.find(r => String(r.id) === btn.dataset.id);
+            if (!room) return;
+
+            if (btn.dataset.action === 'edit') {
+                openEditRoomDialog(room);
+            } else {
+                openConfirmDialog(btn.dataset.action, room);
+            }
+        };
+
+        function openConfirmDialog(action, room) {
+            state.pendingAction = { action, room };
+            const isArchive = action === 'archive';
+
+            $('confirmTitle').textContent = isArchive ? 'Archive Room' : 'Unarchive Room';
+            $('confirmMessage').textContent = isArchive
+                ? `Are you sure you want to archive "${room.room_name}"? It will be hidden from active schedule assignments.`
+                : `Restore "${room.room_name}" back to active rooms?`;
+
+            $('confirmProceedBtn').className = isArchive ? 'danger mainContentButton' : 'primary mainContentButton';
+            $('confirmProceedBtn').textContent = isArchive ? 'Archive' : 'Unarchive';
+
+            confirmDialog.showModal();
+        }
+
+        $('closeConfirmBtn').onclick = $('confirmCancelBtn').onclick = () => confirmDialog.close();
+
+        $('confirmProceedBtn').onclick = async () => {
+            if (!state.pendingAction) return;
+            const { action, room } = state.pendingAction;
+            const isArchived = action === 'archive';
+
+            try {
+                await api(`/api/rooms/${room.id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ is_archived: isArchived })
+                });
+                toast(isArchived ? 'Room archived' : 'Room unarchived');
+                confirmDialog.close();
+                loadRooms();
+            } catch (err) {
+                toast(err.message || 'Failed to update room status', true);
+            }
+        };
+    </script>
+</body>
+
+</html>

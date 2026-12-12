@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semester Management | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Admin Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="AdminDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="AdminCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="AdminManageUser.html"><i class="fas fa-users"></i>Users</a>
+            <a class="navLink" href="AdminManageRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="AdminManageRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservation</a>
+            <a class="navLink" href="AdminManageEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="AdminManageEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+            <a class="navLink" href="AdminManageSchedule.html"><i class="fas fa-calendar-week"></i>Schedules</a>
+            <a class="navLink active" href="AdminManageSemester.html"><i class="fas fa-calendar-alt"></i>Semesters</a>
+            <a class="navLink" href="AdminManageSubject.html"><i class="fas fa-book"></i>Subjects</a>
+            <a class="navLink" href="AdminManageYearSection.html"><i class="fas fa-layer-group"></i>Year & Sections</a>
+            <a class="navLink" href="AdminActivityLogs.html"><i class="fas fa-clipboard-list"></i>Activity Logs</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'AdminNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="AdminMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AdminChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">Semester Management</h2>
+                    <p class="mainContentHeaderSubTitle">Manage academic terms, date ranges, and active semester
+                        boundaries.</p>
+                </div>
+                <button class="mainContentButton primary" id="addSemesterBtn">＋ Add Semester</button>
+            </header>
+            <section class="panel">
+                <div class="filters">
+                    <input id="searchInput" type="search" placeholder="Search semester name">
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="1">ACTIVE</option>
+                        <option value="0">INACTIVE</option>
+                    </select>
+                    <label for="showArchivedCheck" class="showArchive">
+                        <label for="showArchivedCheck" class="showArchiveLabel">Show Archived</label>
+                        <label for="showArchivedCheck" class="showArchiveCheckContainer">
+                            <input type="checkbox" id="showArchivedCheck" style="width: 13px; height: 13px;">
+                        </label>
+                    </label>
+                    <button class="mainContentButton" id="resetFiltersBtn">Reset</button>
+                </div>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Semester Name</th>
+                                <th>School Year</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Archive State</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="semestersTableBody">
+                            <tr>
+                                <td colspan="5">Loading semesters</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer>
+                    <span id="tableCountInfo"></span>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add / Edit Semester Dialog -->
+    <dialog id="semesterDialog">
+        <form id="semesterForm">
+            <div class="dialoghead">
+                <h2 id="dialogTitle">Add Semester</h2>
+                <button type="button" class="x" id="closeDialogBtn">×</button>
+            </div>
+            <input type="hidden" id="semesterId">
+            <div class="grid">
+                <label class="wide">Semester Name
+                    <input id="semesterName" placeholder="e.g., 1st Semester" required maxlength="100">
+                </label>
+                <label class="wide">School Year
+                    <input id="schoolYear" placeholder="e.g., 2026-2027" required maxlength="20">
+                </label>
+                <label>Start Date
+                    <input type="date" id="startDate" required>
+                </label>
+                <label>End Date
+                    <input type="date" id="endDate" required>
+                </label>
+                <label class="wide" style="flex-direction: row; align-items: center; gap: 8px; margin-top: 5px;">
+                    <input type="checkbox" id="isActiveCheck"> Set as Active Semester
+                </label>
+            </div>
+            <div class="buttons">
+                <button type="button" id="cancelDialogBtn" class="mainContentButton">Cancel</button>
+                <button type="submit" class="primary mainContentButton" id="saveSemesterBtn">Save Semester</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirm Archive / Unarchive Dialog -->
+    <dialog id="confirmDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button type="button" class="x" id="closeConfirmBtn">×</button>
+            </div>
+            <p id="confirmMessage" style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;"></p>
+            <div class="buttons">
+                <button type="button" id="confirmCancelBtn" class="mainContentButton">Cancel</button>
+                <button type="button" class="danger mainContentButton" id="confirmProceedBtn">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script>
+        const state = {
+            semesters: [],
+            search: '',
+            status: '',
+            includeArchived: false,
+            pendingAction: null
+        };
+
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function toast(msg, error = false) {
+            const n = document.createElement('div');
+            n.className = 'toast' + (error ? ' error' : '');
+            n.textContent = msg;
+            $('toastRegion').append(n);
+            setTimeout(() => n.remove(), 4000);
+        }
+
+        initProtectedPage('admin', (session) => {
+            loadSemesters();
+        });
+
+        // --- FETCH & RENDER ---
+        async function loadSemesters() {
+            try {
+                const res = await api(`/api/semesters?includeArchived=${state.includeArchived}`);
+                state.semesters = res.data || [];
+                renderTable();
+            } catch (err) {
+                toast(err.message || 'Failed to load semesters', true);
+                $('semestersTableBody').innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--danger);">Error loading semesters.</td></tr>`;
+            }
+        }
+
+
+        function renderTable() {
+            const tbody = $('semestersTableBody');
+
+            const filtered = state.semesters.filter(semester => {
+                const matchesSearch = semester.semester_name
+                    .toLowerCase()
+                    .includes(state.search.toLowerCase());
+
+                // Database values: 1 = Active, 0 = Inactive
+                const matchesStatus = state.status === '' ||
+                    String(semester.is_active) === state.status;
+
+                return matchesSearch && matchesStatus;
+            });
+
+            $('tableCountInfo').textContent =
+                `Showing ${filtered.length} of ${state.semesters.length} semester(s)`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted);">
+                    No semesters match your filter criteria.
+                </td>
+            </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(semester => {
+                const isArchived = Boolean(semester.is_archived);
+                const isActive = String(semester.is_active) === '1';
+
+                const archiveBtn = isArchived
+                    ? `<button class="mainContentButton primary" data-action="unarchive" data-id="${semester.id}">Unarchive</button>`
+                    : `<button class="mainContentButton danger" data-action="archive" data-id="${semester.id}">Archive</button>`;
+
+                return `
+            <tr>
+                <td><strong>${semester.semester_name}</strong></td>
+                <td>${semester.school_year}</td>
+                <td>${new Date(semester.start_date).toLocaleDateString()}</td>
+                <td>${new Date(semester.end_date).toLocaleDateString()}</td>
+                <td>
+                    ${isActive
+                        ? '<span class="status active">ACTIVE</span>'
+                        : '<span class="status inactive">INACTIVE</span>'}
+                </td>
+                <td>
+                    ${isArchived
+                        ? '<span class="status archived">ARCHIVED</span>'
+                        : '<span class="status active">ACTIVE</span>'}
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="mainContentButton"
+                            data-action="edit" data-id="${semester.id}">Edit</button>
+                        ${archiveBtn}
+                        ${!isActive && !isArchived
+                        ? `<button class="mainContentButton primary"
+                                data-action="setActive" data-id="${semester.id}">
+                                Set Active
+                            </button>`
+                        : ''}
+                    </div>
+                </td>
+            </tr>
+        `;
+            }).join('');
+        }
+
+        // --- FILTER LISTENERS ---
+        $('searchInput').oninput = e => {
+            state.search = e.target.value.trim();
+            renderTable();
+        };
+
+        $('statusFilter').onchange = e => {
+            state.status = e.target.value;
+            renderTable();
+        };
+
+        $('showArchivedCheck').onchange = e => {
+            state.includeArchived = e.target.checked;
+            loadSemesters();
+        };
+
+        $('resetFiltersBtn').onclick = () => {
+            state.search = '';
+            state.status = '';
+            state.includeArchived = false;
+            $('searchInput').value = '';
+            $('statusFilter').value = '';
+            $('showArchivedCheck').checked = false;
+            loadSemesters();
+        };
+
+        // --- DIALOG HANDLERS ---
+        const semesterDialog = $('semesterDialog');
+        const confirmDialog = $('confirmDialog');
+
+        $('addSemesterBtn').onclick = () => {
+            $('dialogTitle').textContent = 'Add Semester';
+            $('semesterId').value = '';
+            $('semesterForm').reset();
+            semesterDialog.showModal();
+        };
+
+        $('closeDialogBtn').onclick = $('cancelDialogBtn').onclick = () => semesterDialog.close();
+
+        function openEditSemesterDialog(semester) {
+            $('dialogTitle').textContent = 'Edit Semester';
+            $('semesterId').value = semester.id;
+            $('semesterName').value = semester.semester_name;
+            $('schoolYear').value = semester.school_year;
+            $('startDate').value = semester.start_date ? semester.start_date.split('T')[0] : '';
+            $('endDate').value = semester.end_date ? semester.end_date.split('T')[0] : '';
+            $('isActiveCheck').checked = Boolean(semester.is_active);
+            semesterDialog.showModal();
+        }
+
+        $('semesterForm').onsubmit = async e => {
+            e.preventDefault();
+            const id = $('semesterId').value;
+            const isEdit = Boolean(id);
+            const saveBtn = $('saveSemesterBtn');
+
+            const payload = {
+                semester_name: $('semesterName').value.trim(),
+                school_year: $('schoolYear').value.trim(),
+                start_date: $('startDate').value,
+                end_date: $('endDate').value,
+                is_active: $('isActiveCheck').checked
+            };
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                if (isEdit) {
+                    await api(`/api/semesters/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Semester updated successfully');
+                } else {
+                    await api('/api/semesters', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Semester created successfully');
+                }
+                semesterDialog.close();
+                loadSemesters();
+            } catch (err) {
+                toast(err.message || 'Failed to save semester', true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Semester';
+            }
+        };
+
+        function openSetActiveConfirmation(semester) {
+            state.pendingAction = {
+                action: 'setActive',
+                semester
+            };
+
+            $('confirmTitle').textContent = 'Set Active Semester';
+
+            $('confirmMessage').textContent =
+                `Are you sure you want to set "${semester.semester_name}" (${semester.school_year}) as the active semester? All other semesters will automatically be marked inactive.`;
+
+            $('confirmProceedBtn').className =
+                'primary mainContentButton';
+
+            $('confirmProceedBtn').textContent = 'Set Active';
+
+            confirmDialog.showModal();
+        }
+
+
+        // --- TABLE ROW ACTIONS & ARCHIVE CONFIRMATION ---
+        $('semestersTableBody').onclick = e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+
+            const semester = state.semesters.find(s => String(s.id) === btn.dataset.id);
+            if (!semester) return;
+
+            if (btn.dataset.action === 'edit') {
+                openEditSemesterDialog(semester);
+            } else if (btn.dataset.action === 'setActive') {
+                openSetActiveConfirmation(semester);
+            } else {
+                openConfirmDialog(btn.dataset.action, semester);
+            }
+        };
+
+        function openConfirmDialog(action, semester) {
+            state.pendingAction = { action, semester };
+            const isArchive = action === 'archive';
+
+            $('confirmTitle').textContent = isArchive ? 'Archive Semester' : 'Unarchive Semester';
+            $('confirmMessage').textContent = isArchive
+                ? `Are you sure you want to archive "${semester.semester_name}"? It will be hidden from active semester.`
+                : `Restore "${semester.semester_name}" back?`;
+
+            $('confirmProceedBtn').className = isArchive ? 'danger mainContentButton' : 'primary mainContentButton';
+            $('confirmProceedBtn').textContent = isArchive ? 'Archive' : 'Unarchive';
+
+            confirmDialog.showModal();
+        }
+
+        $('closeConfirmBtn').onclick = $('confirmCancelBtn').onclick = () => confirmDialog.close();
+
+
+        $('confirmProceedBtn').onclick = async () => {
+            if (!state.pendingAction) return;
+
+            const { action, semester } = state.pendingAction;
+            const proceedBtn = $('confirmProceedBtn');
+
+            proceedBtn.disabled = true;
+
+            try {
+                if (action === 'setActive') {
+                    await api(`/api/semesters/${semester.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            is_active: true
+                        })
+                    });
+
+                    toast(`"${semester.semester_name}" is now the active semester.`);
+
+                } else {
+                    const isArchived = action === 'archive';
+
+                    await api(`/api/semesters/${semester.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            is_archived: isArchived
+                        })
+                    });
+
+                    toast(isArchived
+                        ? 'Semester archived successfully.'
+                        : 'Semester unarchived successfully.');
+                }
+
+                confirmDialog.close();
+                state.pendingAction = null;
+
+                await loadSemesters();
+
+            } catch (err) {
+                toast(err.message || 'Failed to update semester.', true);
+            } finally {
+                proceedBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+
+</html>

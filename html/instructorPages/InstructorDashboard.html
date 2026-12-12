@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Instructor Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink active" href="InstructorDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="InstructorCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="InstructorRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="InstructorRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservations</a>
+            <a class="navLink" href="InstructorEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="InstructorEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'InstructorNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="InstructorMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="InstructorChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">Instructor Dashboard</h2>
+                    <p class="mainContentHeaderSubTitle" id="semesterBanner">Loading teaching schedule &amp;
+                        reservations…</p>
+                </div>
+                <button class="mainContentButton" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Today's Classes</span>
+                        <span class="kpi-icon" style="background:#eff6ff;color:#2563eb;"><i
+                                class="fas fa-chalkboard-teacher"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiTodaysClasses">—</div>
+                    <div class="kpi-sub" id="kpiTodayDate">Loading…</div>
+                </div>
+
+                <a class="kpi-card" href="InstructorRoomReservation.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Pending Room Requests</span>
+                        <span class="kpi-icon" style="background:#fffbeb;color:#d97706;"><i
+                                class="fas fa-hourglass-half"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiPendingRoom">—</div>
+                    <div class="kpi-sub" id="kpiApprovedRoomSub">Loading…</div>
+                </a>
+
+                <a class="kpi-card" href="../sharedPages/EquipmentReservation.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Active Equipment</span>
+                        <span class="kpi-icon" style="background:#ecfdf5;color:#059669;"><i
+                                class="fas fa-tools"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiActiveEquip">—</div>
+                    <div class="kpi-sub">Reserved or checked out</div>
+                </a>
+            </section>
+
+            <div class="dashboard-two-col">
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3>Today's Teaching Schedule</h3>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time Slot</th>
+                                    <th>Room</th>
+                                    <th>Subject &amp; Section</th>
+                                    <th>Mode</th>
+                                </tr>
+                            </thead>
+                            <tbody id="todaysClassesBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3>My Room Reservations</h3>
+                        <a class="panel-link" href="InstructorRoomReservation.html">Manage →</a>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myRoomResBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="dashboard-two-col">
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3>Upcoming Scheduled Classes</h3>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time Slot</th>
+                                    <th>Room</th>
+                                    <th>Subject &amp; Section</th>
+                                </tr>
+                            </thead>
+                            <tbody id="upcomingClassesBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3>My Equipment Reservations</h3>
+                        <a class="panel-link" href="../sharedPages/EquipmentReservation.html">Manage →</a>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Equipment</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myEquipResBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script>
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function toast(msg, error = false) {
+            const n = document.createElement('div');
+            n.className = 'toast' + (error ? ' error' : '');
+            n.textContent = msg;
+            $('toastRegion').append(n);
+            setTimeout(() => n.remove(), 4000);
+        }
+
+        function formatTime(t) {
+            if (!t) return '-';
+            const [hStr, mStr] = String(t).split(':');
+            let h = parseInt(hStr, 10);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return `${h}:${mStr} ${ampm}`;
+        }
+
+        function statusBadge(status) {
+            const label = String(status || '').replace('_', ' ').toUpperCase();
+            const cls =
+                status === 'approved' || status === 'returned'
+                    ? 'active'
+                    : status === 'pending' || status === 'reserved' || status === 'checked_out'
+                        ? 'restricted'
+                        : 'archived';
+            return `<span class="status ${cls}">${label}</span>`;
+        }
+
+        initProtectedPage('instructor', () => {
+            $('refreshBtn').onclick = () => loadInstructorDashboard();
+
+            $('myRoomResBody').onclick = async (e) => {
+                const btn = e.target.closest('button[data-cancel-room]');
+                if (!btn) return;
+                btn.disabled = true;
+                try {
+                    await api(`/api/room-reservations/${btn.dataset.cancelRoom}/cancel`, {
+                        method: 'PATCH',
+                    });
+                    toast('Room reservation cancelled');
+                    await loadInstructorDashboard();
+                } catch (err) {
+                    toast(err.message || 'Failed to cancel room reservation', true);
+                    btn.disabled = false;
+                }
+            };
+
+            $('myEquipResBody').onclick = async (e) => {
+                const btn = e.target.closest('button[data-cancel-equip]');
+                if (!btn) return;
+                btn.disabled = true;
+                try {
+                    await api(`/api/equipment-reservations/${btn.dataset.cancelEquip}/cancel`, {
+                        method: 'PATCH',
+                    });
+                    toast('Equipment reservation cancelled');
+                    await loadInstructorDashboard();
+                } catch (err) {
+                    toast(err.message || 'Failed to cancel equipment reservation', true);
+                    btn.disabled = false;
+                }
+            };
+
+            loadInstructorDashboard();
+        });
+
+        async function loadInstructorDashboard() {
+            try {
+                const res = await api('/api/dashboard/instructor');
+                const data = res.data;
+
+                if (data.activeSemester) {
+                    const sem = data.activeSemester;
+                    $('semesterBanner').textContent = `Active Term: ${sem.semester_name} (${sem.school_year}) • Today: ${data.today}`;
+                } else {
+                    $('semesterBanner').textContent = `No active semester • Today: ${data.today}`;
+                }
+
+                $('kpiTodaysClasses').textContent = data.counts.todaysClasses;
+                $('kpiTodayDate').textContent = data.today;
+                $('kpiPendingRoom').textContent = data.counts.pendingRoomReservations;
+                $('kpiApprovedRoomSub').textContent = `${data.counts.approvedRoomReservations} approved`;
+                $('kpiActiveEquip').textContent = data.counts.activeEquipmentReservations;
+
+                renderTodaysClasses(data.todaysClasses || []);
+                renderUpcomingClasses(data.upcomingClasses || []);
+                renderRoomReservations(data.roomReservations || []);
+                renderEquipmentReservations(data.equipmentReservations || []);
+            } catch (err) {
+                toast(err.message || 'Failed to load instructor dashboard', true);
+            }
+        }
+
+        function renderTodaysClasses(items) {
+            const tbody = $('todaysClassesBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No classes scheduled for you today.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map((c) => {
+                    const mode = c.delivery_mode === 'asynchronous' ? 'ASYNC' : 'SYNC';
+                    return `
+                <tr>
+                    <td>${formatTime(c.start_time)} – ${formatTime(c.end_time)}</td>
+                    <td><strong>${c.room_name}</strong></td>
+                    <td><strong>${c.subject_code}</strong> <span class="chip">${c.section_name}</span></td>
+                    <td><span class="status ${c.delivery_mode === 'asynchronous' ? 'inactive' : 'active'}">${mode}</span></td>
+                </tr>
+            `;
+                })
+                .join('');
+        }
+
+        function renderUpcomingClasses(items) {
+            const tbody = $('upcomingClassesBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No upcoming classes found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map(
+                    (c) => `
+            <tr>
+                <td><strong>${c.schedule_date}</strong><br><span style="color:#64748b;font-size:0.68rem;">${c.day_of_week}</span></td>
+                <td>${formatTime(c.start_time)} – ${formatTime(c.end_time)}</td>
+                <td><strong>${c.room_name}</strong></td>
+                <td><strong>${c.subject_code}</strong> <span class="chip">${c.section_name}</span></td>
+            </tr>
+        `
+                )
+                .join('');
+        }
+
+        function renderRoomReservations(items) {
+            const tbody = $('myRoomResBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No room reservations yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map((r) => {
+                    const canCancel = r.status === 'pending';
+                    const action = canCancel
+                        ? `<button class="mainContentButton danger" data-cancel-room="${r.id}">Cancel</button>`
+                        : `<span style="color:#94a3b8;">—</span>`;
+                    return `
+                <tr>
+                    <td><strong>${r.room_name}</strong><br><span style="color:#64748b;font-size:0.68rem;">${r.subject_code} (${r.section_name})</span></td>
+                    <td>${r.reservation_date}<br><span style="color:#64748b;font-size:0.68rem;">${formatTime(r.start_time)} – ${formatTime(r.end_time)}</span></td>
+                    <td>${statusBadge(r.status)}</td>
+                    <td>${action}</td>
+                </tr>
+            `;
+                })
+                .join('');
+        }
+
+        function renderEquipmentReservations(items) {
+            const tbody = $('myEquipResBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No equipment reservations yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map((e) => {
+                    const action =
+                        e.status === 'reserved'
+                            ? `<button class="mainContentButton danger" data-cancel-equip="${e.id}">Cancel</button>`
+                            : `<span style="color:#94a3b8;">—</span>`;
+                    return `
+                <tr>
+                    <td><strong>${e.equipment_name}</strong><br><span class="chip">${e.equipment_category || ''}</span></td>
+                    <td>${e.reservation_date}<br><span style="color:#64748b;font-size:0.68rem;">${formatTime(e.start_time)} – ${formatTime(e.end_time)}</span></td>
+                    <td>${statusBadge(e.status)}</td>
+                    <td>${action}</td>
+                </tr>
+            `;
+                })
+                .join('');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AWE-PFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Admin Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink active" href="AdminDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="AdminCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="AdminManageUser.html"><i class="fas fa-users"></i>Users</a>
+            <a class="navLink" href="AdminManageRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="AdminManageRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservation</a>
+            <a class="navLink" href="AdminManageEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="AdminManageEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+            <a class="navLink" href="AdminManageSchedule.html"><i class="fas fa-calendar-week"></i>Schedules</a>
+            <a class="navLink" href="AdminManageSemester.html"><i class="fas fa-calendar-alt"></i>Semesters</a>
+            <a class="navLink" href="AdminManageSubject.html"><i class="fas fa-book"></i>Subjects</a>
+            <a class="navLink" href="AdminManageYearSection.html"><i class="fas fa-layer-group"></i>Year &amp;
+                Sections</a>
+            <a class="navLink" href="AdminActivityLogs.html"><i class="fas fa-clipboard-list"></i>Activity Logs</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'AdminNotification.html';">View All
+                            Notifications</button>
+                    </div>
+                </div>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <ul class="menu-links">
+                            <li>
+                                <a href="AdminMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AdminChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>
+                                    Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">Admin Dashboard</h2>
+                    <p class="mainContentHeaderSubTitle" id="semesterBanner">Loading active semester &amp; system
+                        summary…</p>
+                </div>
+                <button class="mainContentButton" id="refreshDashboardBtn"><i class="fas fa-sync-alt"></i>
+                    Refresh</button>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <a class="kpi-card" href="AdminManageUser.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Active Users</span>
+                        <span class="kpi-icon" style="background:#eff6ff;color:#2563eb;"><i
+                                class="fas fa-users"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiActiveUsers">—</div>
+                    <div class="kpi-sub" id="kpiUsersSub">Loading…</div>
+                </a>
+
+                <a class="kpi-card" href="AdminManageRoom.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Available Rooms</span>
+                        <span class="kpi-icon" style="background:#ecfdf5;color:#059669;"><i
+                                class="fas fa-door-open"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiAvailableRooms">—</div>
+                    <div class="kpi-sub" id="kpiRoomsSub">Loading…</div>
+                </a>
+
+                <a class="kpi-card" href="AdminManageEquipment.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Available Equipments</span>
+                        <span class="kpi-icon" style="background:#f5f3ff;color:#7c3aed;"><i
+                                class="fas fa-boxes"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiAvailableEquipments">—</div>
+                    <div class="kpi-sub" id="kpiEquipmentsSub">Loading…</div>
+                </a>
+
+                <a class="kpi-card" href="AdminManageRoomReservation.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Pending Room Requests</span>
+                        <span class="kpi-icon" style="background:#fffbeb;color:#d97706;"><i
+                                class="fas fa-calendar-check"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiPendingRoomRes">—</div>
+                    <div class="kpi-sub" id="kpiRoomResSub">Loading…</div>
+                </a>
+
+                <a class="kpi-card" href="AdminManageEquipmentReservation.html">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Equipment Bookings</span>
+                        <span class="kpi-icon" style="background:#fef2f2;color:#dc2626;"><i
+                                class="fas fa-tools"></i></span>
+                    </div>
+                    <div class="kpi-value" id="kpiEquipBookings">—</div>
+                    <div class="kpi-sub" id="kpiEquipResSub">Loading…</div>
+                </a>
+            </section>
+
+            <!-- Pending Room Reservations + Today's Schedules -->
+            <div class="dashboard-two-col">
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3>Pending Room Reservations</h3>
+                        <a class="panel-link" href="AdminManageRoomReservation.html">View All →</a>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room</th>
+                                    <th>Instructor</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingRoomResBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h3 id="todaysScheduleHeading">Today's Class Schedule</h3>
+                        <a class="panel-link" href="AdminManageSchedule.html">Manage Schedules →</a>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Room</th>
+                                    <th>Subject &amp; Section</th>
+                                    <th>Instructor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="todaysScheduleBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent Activity Logs -->
+            <section class="panel">
+                <div class="panel-header-row">
+                    <h3>Recent System Activity</h3>
+                    <a class="panel-link" href="AdminActivityLogs.html">View Audit Logs →</a>
+                </div>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Actor</th>
+                                <th>Role</th>
+                                <th>Module</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentLogsBody">
+                            <tr>
+                                <td colspan="5" style="text-align:center;">Loading…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script>
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function toast(msg, error = false) {
+            const n = document.createElement('div');
+            n.className = 'toast' + (error ? ' error' : '');
+            n.textContent = msg;
+            $('toastRegion').append(n);
+            setTimeout(() => n.remove(), 4000);
+        }
+
+        function formatTime(t) {
+            if (!t) return '-';
+            const [hStr, mStr] = String(t).split(':');
+            let h = parseInt(hStr, 10);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return `${h}:${mStr} ${ampm}`;
+        }
+
+        function formatTimestamp(ts) {
+            if (!ts) return '-';
+            return new Date(ts).toLocaleString('en-PH', {
+                timeZone: 'Asia/Manila',
+                month: 'short',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+            });
+        }
+
+        initProtectedPage('admin', () => {
+            $('refreshDashboardBtn').onclick = () => loadDashboard();
+
+            $('pendingRoomResBody').onclick = async (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const id = btn.dataset.id;
+                const status = btn.dataset.action; // 'approved' | 'rejected'
+
+                btn.disabled = true;
+                try {
+                    await api(`/api/room-reservations/${id}/status`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ status }),
+                    });
+                    toast(`Room reservation ${status}`);
+                    await loadDashboard();
+                } catch (err) {
+                    toast(err.message || 'Failed to update reservation', true);
+                    btn.disabled = false;
+                }
+            };
+
+            loadDashboard();
+        });
+
+        async function loadDashboard() {
+            try {
+                const res = await api('/api/dashboard/admin');
+                const data = res.data;
+
+                if (data.activeSemester) {
+                    const sem = data.activeSemester;
+                    $('semesterBanner').textContent = `Active Term: ${sem.semester_name} (${sem.school_year}) • Today: ${data.today}`;
+                } else {
+                    $('semesterBanner').textContent = `No active semester configured • Today: ${data.today}`;
+                }
+
+                const { users, rooms, equipments, roomReservations, equipmentReservations } = data.counts;
+
+                $('kpiActiveUsers').textContent = users.active;
+                $('kpiUsersSub').textContent = `${users.pending} pending approval • ${users.total} total`;
+
+                $('kpiAvailableRooms').textContent = `${rooms.available} / ${rooms.total}`;
+                $('kpiRoomsSub').textContent = `${rooms.maintenance} maintenance • ${rooms.unavailable} unavailable`;
+
+                $('kpiAvailableEquipments').textContent = `${equipments.available} / ${equipments.total}`;
+                $('kpiEquipmentsSub').textContent = `${equipments.in_use} in use • ${equipments.maintenance} maintenance`;
+
+                $('kpiPendingRoomRes').textContent = roomReservations.pending;
+                $('kpiRoomResSub').textContent = `${roomReservations.upcomingApproved} upcoming approved`;
+
+                $('kpiEquipBookings').textContent = equipmentReservations.reserved + equipmentReservations.checkedOut;
+                $('kpiEquipResSub').textContent = `${equipmentReservations.reserved} reserved • ${equipmentReservations.checkedOut} checked out`;
+
+                $('todaysScheduleHeading').textContent = `Today's Class Schedule (${data.today})`;
+
+                renderPendingReservations(data.pendingRoomReservations || []);
+                renderTodaysSchedules(data.todaysSchedules || []);
+                renderRecentLogs(data.recentLogs || []);
+            } catch (err) {
+                toast(err.message || 'Failed to load dashboard data', true);
+            }
+        }
+
+        function renderPendingReservations(items) {
+            const tbody = $('pendingRoomResBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No pending room reservations.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map(
+                    (r) => `
+            <tr>
+                <td><strong>${r.room_name}</strong><br><span style="color:#64748b;font-size:0.68rem;">${r.subject_code} (${r.section_name})</span></td>
+                <td>${r.instructor_name}</td>
+                <td>${r.reservation_date}<br><span style="color:#64748b;font-size:0.68rem;">${formatTime(r.start_time)} – ${formatTime(r.end_time)}</span></td>
+                <td>
+                    <div class="actions">
+                        <button class="mainContentButton primary" data-action="approved" data-id="${r.id}">Approve</button>
+                        <button class="mainContentButton danger" data-action="rejected" data-id="${r.id}">Reject</button>
+                    </div>
+                </td>
+            </tr>
+        `
+                )
+                .join('');
+        }
+
+        function renderTodaysSchedules(items) {
+            const tbody = $('todaysScheduleBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No classes scheduled today.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items
+                .map(
+                    (s) => `
+            <tr>
+                <td>${formatTime(s.start_time)} – ${formatTime(s.end_time)}</td>
+                <td><strong>${s.room_name}</strong></td>
+                <td><strong>${s.subject_code}</strong> <span class="chip">${s.section_name}</span></td>
+                <td>${s.instructor_name}</td>
+            </tr>
+        `
+                )
+                .join('');
+        }
+
+        function renderRecentLogs(logs) {
+            const tbody = $('recentLogsBody');
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No recent activity logs.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = logs
+                .map(
+                    (log) => `
+            <tr>
+                <td>${formatTimestamp(log.created_at)}</td>
+                <td><strong>${log.actor_name}</strong></td>
+                <td><span class="status active">${String(log.role_used).toUpperCase()}</span></td>
+                <td><span class="chip">${log.module}</span></td>
+                <td>${log.action}</td>
+            </tr>
+        `
+                )
+                .join('');
+        }
+    </script>
+</body>
+
+</html>

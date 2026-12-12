@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Management | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Admin Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="AdminDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="AdminCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="AdminManageUser.html"><i class="fas fa-users"></i>Users</a>
+            <a class="navLink" href="AdminManageRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="AdminManageRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservation</a>
+            <a class="navLink active" href="AdminManageEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="AdminManageEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+            <a class="navLink" href="AdminManageSchedule.html"><i class="fas fa-calendar-week"></i>Schedules</a>
+            <a class="navLink" href="AdminManageSemester.html"><i class="fas fa-calendar-alt"></i>Semesters</a>
+            <a class="navLink" href="AdminManageSubject.html"><i class="fas fa-book"></i>Subjects</a>
+            <a class="navLink" href="AdminManageYearSection.html"><i class="fas fa-layer-group"></i>Year & Sections</a>
+            <a class="navLink" href="AdminActivityLogs.html"><i class="fas fa-clipboard-list"></i>Activity Logs</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'AdminNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="AdminMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AdminChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">Equipment Management</h2>
+                    <p class="mainContentHeaderSubTitle">Manage campus equipment inventory, categories, availability
+                        statuses, and archive states.</p>
+                </div>
+                <button class="mainContentButton primary" id="addEquipmentBtn">＋ Add Equipment</button>
+            </header>
+
+            <section class="panel">
+                <div class="filters">
+                    <input id="searchInput" type="search" placeholder="Search equipment name or description…">
+                    <select id="categoryFilter">
+                        <option value="">All categories</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="available">AVAILABLE</option>
+                        <option value="in_use">IN USE</option>
+                        <option value="maintenance">MAINTENANCE</option>
+                        <option value="unavailable">UNAVAILABLE</option>
+                    </select>
+                    <label for="showArchivedCheck" class="showArchive">
+                        <label for="showArchivedCheck" class="showArchiveLabel">Show Archived</label>
+                        <label for="showArchivedCheck" class="showArchiveCheckContainer">
+                            <input type="checkbox" id="showArchivedCheck" style="width: 13px; height: 13px;">
+                        </label>
+                    </label>
+                    <button class="mainContentButton" id="resetFiltersBtn">Reset</button>
+                </div>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Equipment Name</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Archive State</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipmentTableBody">
+                            <tr>
+                                <td colspan="6">Loading equipment…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer>
+                    <span id="tableCountInfo"></span>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add / Edit Equipment Dialog -->
+    <dialog id="equipmentDialog">
+        <form id="equipmentForm">
+            <div class="dialoghead">
+                <h2 id="dialogTitle">Add Equipment</h2>
+                <button type="button" class="x" id="closeDialogBtn">×</button>
+            </div>
+            <input type="hidden" id="equipmentId">
+            <div class="grid">
+                <label>Equipment Name
+                    <input id="eqName" placeholder="e.g., Epson Projector #1" required maxlength="100">
+                </label>
+                <label>Category
+                    <input id="eqCategory" placeholder="e.g., Audio-Visual, Networking" required maxlength="100"
+                        list="categorySuggestions">
+                    <datalist id="categorySuggestions">
+                        <option value="Audio-Visual">
+                        <option value="Computing">
+                        <option value="Networking">
+                        <option value="Laboratory">
+                        <option value="Peripherals">
+                    </datalist>
+                </label>
+                <label class="wide">Description
+                    <textarea id="eqDescription" rows="2"
+                        placeholder="Optional model number, serial, or accessories included..."
+                        maxlength="500"></textarea>
+                </label>
+                <label class="wide">Operational Status
+                    <select id="eqStatus"
+                        style="border: 1px solid #dbe2eb; border-radius: 8px; padding: 0.625rem; font-size: 0.75rem; background: white;">
+                        <option value="available">Available</option>
+                        <option value="in_use">In Use</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+                </label>
+            </div>
+            <div class="buttons">
+                <button type="button" id="cancelDialogBtn" class="mainContentButton">Cancel</button>
+                <button type="submit" class="primary mainContentButton" id="saveEquipmentBtn">Save Equipment</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirm Archive / Unarchive Dialog -->
+    <dialog id="confirmDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button type="button" class="x" id="closeConfirmBtn">×</button>
+            </div>
+            <p id="confirmMessage" style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;"></p>
+            <div class="buttons">
+                <button type="button" id="confirmCancelBtn" class="mainContentButton">Cancel</button>
+                <button type="button" class="danger mainContentButton" id="confirmProceedBtn">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script>
+        const state = {
+            equipments: [],
+            search: '',
+            category: '',
+            status: '',
+            includeArchived: false,
+            pendingAction: null
+        };
+
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function toast(msg, error = false) {
+            const n = document.createElement('div');
+            n.className = 'toast' + (error ? ' error' : '');
+            n.textContent = msg;
+            $('toastRegion').append(n);
+            setTimeout(() => n.remove(), 4000);
+        }
+        initProtectedPage('admin', (session) => {
+            loadEquipment();
+        });
+
+        // --- FETCH & RENDER ---
+        async function loadEquipment() {
+            try {
+                const res = await api(`/api/equipments?includeArchived=${state.includeArchived}`);
+                state.equipments = res.data || [];
+                populateCategoryDropdown();
+                renderTable();
+            } catch (err) {
+                toast(err.message || 'Failed to load equipment inventory', true);
+                $('equipmentTableBody').innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--danger);">Error loading equipment.</td></tr>`;
+            }
+        }
+
+        function populateCategoryDropdown() {
+            const select = $('categoryFilter');
+            const currentSelection = select.value;
+            const categories = [...new Set(state.equipments.map(e => e.category).filter(Boolean))].sort();
+
+            select.innerHTML = '<option value="">All categories</option>' +
+                categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+
+            if (categories.includes(currentSelection)) {
+                select.value = currentSelection;
+            }
+        }
+
+        function renderTable() {
+            const tbody = $('equipmentTableBody');
+
+            const filtered = state.equipments.filter(eq => {
+                const q = state.search.toLowerCase();
+                const matchesSearch =
+                    eq.name.toLowerCase().includes(q) ||
+                    (eq.description || '').toLowerCase().includes(q);
+                const matchesCategory = !state.category || eq.category === state.category;
+                const matchesStatus = !state.status || eq.status === state.status;
+                return matchesSearch && matchesCategory && matchesStatus;
+            });
+
+            $('tableCountInfo').textContent = `Showing ${filtered.length} of ${state.equipments.length} item(s)`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No equipment matches your filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(eq => {
+                const isArchived = Boolean(eq.is_archived);
+                let statusBadgeClass = 'inactive';
+                if (eq.status === 'available') statusBadgeClass = 'active';
+                else if (eq.status === 'in_use' || eq.status === 'maintenance') statusBadgeClass = 'restricted';
+                else if (eq.status === 'unavailable') statusBadgeClass = 'archived';
+
+                const archiveBtn = isArchived
+                    ? `<button class="mainContentButton primary" data-action="unarchive" data-id="${eq.id}">Unarchive</button>`
+                    : `<button class="mainContentButton danger" data-action="archive" data-id="${eq.id}">Archive</button>`;
+
+                return `
+            <tr>
+                <td><strong>${eq.name}</strong></td>
+                <td><span class="chip">${eq.category}</span></td>
+                <td style="max-width: 260px; overflow: hidden; text-overflow: ellipsis;">${eq.description || '-'}</td>
+                <td><span class="status ${statusBadgeClass}">${eq.status.replace('_', ' ').toUpperCase()}</span></td>
+                <td>
+                    ${isArchived
+                        ? '<span class="status archived">ARCHIVED</span>'
+                        : '<span class="status active">ACTIVE</span>'}
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="mainContentButton" data-action="edit" data-id="${eq.id}">Edit</button>
+                        ${archiveBtn}
+                    </div>
+                </td>
+            </tr>
+        `;
+            }).join('');
+        }
+
+        // --- FILTER LISTENERS ---
+        $('searchInput').oninput = e => {
+            state.search = e.target.value.trim();
+            renderTable();
+        };
+
+        $('categoryFilter').onchange = e => {
+            state.category = e.target.value;
+            renderTable();
+        };
+
+        $('statusFilter').onchange = e => {
+            state.status = e.target.value;
+            renderTable();
+        };
+
+        $('showArchivedCheck').onchange = e => {
+            state.includeArchived = e.target.checked;
+            loadEquipment();
+        };
+
+        $('resetFiltersBtn').onclick = () => {
+            state.search = '';
+            state.category = '';
+            state.status = '';
+            state.includeArchived = false;
+            $('searchInput').value = '';
+            $('categoryFilter').value = '';
+            $('statusFilter').value = '';
+            $('showArchivedCheck').checked = false;
+            loadEquipment();
+        };
+
+        // --- DIALOG HANDLERS ---
+        const equipmentDialog = $('equipmentDialog');
+        const confirmDialog = $('confirmDialog');
+
+        $('addEquipmentBtn').onclick = () => {
+            $('dialogTitle').textContent = 'Add Equipment';
+            $('equipmentId').value = '';
+            $('equipmentForm').reset();
+            $('eqStatus').value = 'available';
+            equipmentDialog.showModal();
+        };
+
+        $('closeDialogBtn').onclick = $('cancelDialogBtn').onclick = () => equipmentDialog.close();
+
+        function openEditEquipmentDialog(eq) {
+            $('dialogTitle').textContent = 'Edit Equipment';
+            $('equipmentId').value = eq.id;
+            $('eqName').value = eq.name;
+            $('eqCategory').value = eq.category;
+            $('eqDescription').value = eq.description || '';
+            $('eqStatus').value = eq.status;
+            equipmentDialog.showModal();
+        }
+
+        $('equipmentForm').onsubmit = async e => {
+            e.preventDefault();
+            const id = $('equipmentId').value;
+            const isEdit = Boolean(id);
+            const saveBtn = $('saveEquipmentBtn');
+
+            const payload = {
+                name: $('eqName').value.trim(),
+                category: $('eqCategory').value.trim(),
+                description: $('eqDescription').value.trim(),
+                status: $('eqStatus').value
+            };
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                if (isEdit) {
+                    await api(`/api/equipments/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Equipment updated successfully');
+                } else {
+                    await api('/api/equipments', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    toast('Equipment added successfully');
+                }
+                equipmentDialog.close();
+                loadEquipment();
+            } catch (err) {
+                toast(err.message || 'Failed to save equipment', true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Equipment';
+            }
+        };
+
+        // --- TABLE ROW ACTIONS & ARCHIVE CONFIRMATION ---
+        $('equipmentTableBody').onclick = e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+
+            const eq = state.equipments.find(item => String(item.id) === btn.dataset.id);
+            if (!eq) return;
+
+            if (btn.dataset.action === 'edit') {
+                openEditEquipmentDialog(eq);
+            } else {
+                openConfirmDialog(btn.dataset.action, eq);
+            }
+        };
+
+        function openConfirmDialog(action, eq) {
+            state.pendingAction = { action, equipment: eq };
+            const isArchive = action === 'archive';
+
+            $('confirmTitle').textContent = isArchive ? 'Archive Equipment' : 'Unarchive Equipment';
+            $('confirmMessage').textContent = isArchive
+                ? `Are you sure you want to archive "${eq.name}"? Borrowers will no longer be able to reserve it.`
+                : `Restore "${eq.name}" back to active equipment inventory?`;
+
+            $('confirmProceedBtn').className = isArchive ? 'mainContentButton danger' : 'mainContentButton primary';
+            $('confirmProceedBtn').textContent = isArchive ? 'Archive' : 'Unarchive';
+
+            confirmDialog.showModal();
+        }
+
+        $('closeConfirmBtn').onclick = $('confirmCancelBtn').onclick = () => confirmDialog.close();
+
+        $('confirmProceedBtn').onclick = async () => {
+            if (!state.pendingAction) return;
+            const { action, equipment } = state.pendingAction;
+            const isArchived = action === 'archive';
+
+            try {
+                await api(`/api/equipments/${equipment.id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ is_archived: isArchived })
+                });
+                toast(isArchived ? 'Equipment archived' : 'Equipment unarchived');
+                confirmDialog.close();
+                loadEquipment();
+            } catch (err) {
+                toast(err.message || 'Failed to update equipment archive state', true);
+            }
+        };
+    </script>
+</body>
+
+</html>
