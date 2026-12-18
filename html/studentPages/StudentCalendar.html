@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+    <style>
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0.4in;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            #sidebar,
+            #overlay,
+            #mainHeader,
+            .filters,
+            .calendar-toolbar,
+            .mainContentHeader button,
+            .mainContentHeader a,
+            dialog,
+            #toastRegion {
+                display: none !important;
+            }
+
+            #main {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .mainContent {
+                padding: 0 !important;
+            }
+
+            .mainContentHeader {
+                margin-bottom: 0.5rem !important;
+            }
+
+            #calendarViewContainer,
+            .calendar-board,
+            .month-calendar-grid {
+                overflow: visible !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                border-color: #cbd5e1 !important;
+            }
+
+            .schedule-block,
+            .month-event-pill,
+            .day-col-header.is-today,
+            .month-day-cell.is-today {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Student Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="StudentDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink active" href="StudentCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="StudentRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="StudentEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="StudentEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'StudentNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="StudentMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="StudentChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle" id="calendarPageTitle">Schedule Calendar &amp; Room Timetable
+                    </h2>
+                    <p class="mainContentHeaderSubTitle" id="calendarSubtitle">Loading active semester…</p>
+                </div>
+                <button type="button" class="mainContentButton" id="printTimetableBtn">
+                    <i class="fas fa-print"></i> Print Timetable
+                </button>
+            </header>
+
+            <section class="panel">
+                <div class="calendar-toolbar">
+                    <select id="roomSelectFilter" aria-label="Select Room">
+                        <option value="">All Rooms (Calendar View)</option>
+                    </select>
+
+                    <select id="deliveryModeFilter" aria-label="Filter by Delivery Mode">
+                        <option value="">All Delivery Modes</option>
+                        <option value="synchronous">Synchronous</option>
+                        <option value="asynchronous">Asynchronous</option>
+                    </select>
+
+                    <select id="sectionFilter" aria-label="Filter by Section">
+                        <option value="">All Sections</option>
+                    </select>
+
+                    <select id="subjectFilter" aria-label="Filter by Subject">
+                        <option value="">All Subjects</option>
+                    </select>
+
+                    <select id="instructorFilter" aria-label="Filter by Instructor">
+                        <option value="">All Instructors</option>
+                    </select>
+
+                    <button type="button" id="resetFiltersBtn">Reset Filters</button>
+                </div>
+
+                <div class="timetable-wrapper">
+                    <div class="week-switcher-bar">
+                        <button type="button" class="week-nav-btn" id="prevPeriodBtn">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="week-range-title" id="periodRangeLabel" title="Click to return to current period">
+                            Loading...
+                        </div>
+                        <button type="button" class="week-nav-btn" id="nextPeriodBtn">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="calendar-scroll" id="calendarViewContainer">
+                        <div class="calendar-board" id="calendarBoard"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Schedule Block Detail Modal -->
+    <dialog id="slotDetailDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="slotDetailTitle">Schedule Details</h2>
+                <button type="button" class="x" id="closeSlotDetailBtn">×</button>
+            </div>
+            <div id="slotDetailBody" style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-bottom: 1rem;">
+            </div>
+            <div class="buttons">
+                <button type="button" id="closeSlotDetailFooterBtn" class="mainContentButton">Close</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script src="../../js/manila-time.js"></script>
+    <script src="../../js/studentJs/StudentCalendar.js"></script>
+</body>
+
+</html>

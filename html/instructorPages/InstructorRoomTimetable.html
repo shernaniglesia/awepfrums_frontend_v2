@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Timetable | AWE-PFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+    <style>
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .block-req-badge {
+            display: inline-block;
+            margin-top: 2px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        .block-req-badge.sent {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+
+        .block-req-badge.incoming {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+
+        .swap-slot-card.has-conflict {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .swap-conflict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.35rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0.4in;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            #sidebar,
+            #overlay,
+            #mainHeader,
+            .header-actions,
+            .week-nav-btn,
+            .requests-panel,
+            #toastRegion,
+            dialog {
+                display: none !important;
+            }
+
+            #main,
+            .mainContent,
+            .panel,
+            .timetable-wrapper,
+            .calendar-scroll {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            .mainContentHeader {
+                margin-bottom: 0.6rem !important;
+            }
+
+            .week-switcher-bar {
+                justify-content: center !important;
+                border: none !important;
+                padding-bottom: 0.4rem !important;
+            }
+
+            .calendar-board {
+                min-width: 100% !important;
+                width: 100% !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+
+            .schedule-block {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Instructor Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="InstructorDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="InstructorCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="InstructorRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="InstructorRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservations</a>
+            <a class="navLink" href="InstructorScheduleRequests.html" id="navScheduleRequestsLink">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Schedule Requests</span>
+                <span class="nav-pending-badge" id="navScheduleRequestsBadge" style="display: none;">0</span>
+            </a>
+            <a class="navLink" href="InstructorEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="InstructorEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'InstructorNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="InstructorMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="InstructorChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle" id="timetablePageTitle">Room &gt; Weekly Timetable</h2>
+                    <p class="mainContentHeaderSubTitle" id="roomSemesterHeading">Loading</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="mainContentButton" id="printTimetableBtn">
+                        <i class="fas fa-print"></i> Print Timetable
+                    </button>
+                    <button class="mainContentButton primary" id="addReservationBtn">＋ Create Reservation</button>
+                </div>
+            </header>
+
+            <section class="panel">
+                <div class="timetable-wrapper">
+                    <div class="week-switcher-bar">
+                        <button type="button" class="week-nav-btn" id="prevWeekBtn">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="week-range-title" id="weekRangeLabel" title="Click to return to current week">
+                            Loading...
+                        </div>
+                        <button type="button" class="week-nav-btn" id="nextWeekBtn">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="calendar-scroll">
+                        <div class="calendar-board" id="calendarBoard"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Change Requests Management Section -->
+            <section class="panel requests-panel">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+                    <h3 style="margin:0;font-size:0.95rem;color:#0f172a;">Schedule Change Requests (Get / Give / Swap)
+                    </h3>
+                    <button type="button" class="mainContentButton" id="refreshRequestsBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Requests
+                    </button>
+                </div>
+
+                <div class="req-tabs">
+                    <button type="button" class="req-tab-btn active" data-req-tab="sent">
+                        Sent Requests (<span id="sentCount">0</span>)
+                    </button>
+                    <button type="button" class="req-tab-btn" data-req-tab="incoming">
+                        Incoming Requests (<span id="incomingCount">0</span>)
+                    </button>
+                </div>
+
+                <div class="req-list" id="requestsListContainer">
+                    <p style="color:#64748b;font-size:0.78rem;">Loading schedule change requests…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Create Reservation Modal -->
+    <dialog id="scheduleDialog">
+        <form id="scheduleForm">
+            <div class="dialoghead">
+                <h2 id="dialogTitle">Add Reservation</h2>
+                <button type="button" class="x" id="closeDialogBtn">×</button>
+            </div>
+
+            <div class="grid">
+                <label class="wide">Subject
+                    <select id="subjectSelect" required
+                        style="border: 1px solid #dbe2eb; border-radius: 8px; padding: 0.625rem; font-size: 0.75rem; background: white;">
+                        <option value="">Select subject…</option>
+                    </select>
+                </label>
+
+                <label class="wide">Year &amp; Section
+                    <select id="sectionSelect" required
+                        style="border: 1px solid #dbe2eb; border-radius: 8px; padding: 0.625rem; font-size: 0.75rem; background: white;">
+                        <option value="">Select year &amp; section…</option>
+                    </select>
+                </label>
+
+                <label id="singleDateField" class="wide">Target Date
+                    <input id="singleDateInput" type="date">
+                </label>
+
+                <label>Start Time
+                    <input id="startTime" type="time" required>
+                </label>
+
+                <label>End Time
+                    <input id="endTime" type="time" required>
+                </label>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="cancelDialogBtn" class="mainContentButton">Cancel</button>
+                <button type="submit" class="primary mainContentButton" id="saveReservationBtn">Save
+                    Reservation</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Schedule Block Detail / Actions Modal -->
+    <dialog id="slotDetailDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="slotDetailTitle">Schedule Details</h2>
+                <button type="button" class="x" id="closeSlotDetailBtn">×</button>
+            </div>
+            <div id="slotDetailBody" style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-bottom: 1rem;">
+            </div>
+            <div class="buttons" id="slotDetailActions">
+                <button type="button" id="closeSlotDetailFooterBtn" class="mainContentButton">Close</button>
+                <button type="button" id="deleteOccurrenceBtn" class="mainContentButton danger"
+                    style="display: none;">Remove Occurrence</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Request Get / Give / Approve Give Modal -->
+    <dialog id="changeRequestDialog">
+        <form id="changeRequestForm">
+            <div class="dialoghead">
+                <h2 id="changeRequestTitle">Schedule Request</h2>
+                <button type="button" class="x" id="closeChangeReqBtn">×</button>
+            </div>
+
+            <div id="changeRequestSummary" class="swap-source-box"></div>
+
+            <div class="grid" id="changeRequestFields"></div>
+
+            <div class="buttons">
+                <button type="button" id="cancelChangeReqBtn" class="mainContentButton">Cancel</button>
+                <button type="submit" class="primary mainContentButton" id="submitChangeReqBtn">Submit</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Swap Schedule Modal -->
+    <dialog id="swapDialog" style="max-width: 780px; width: 95%; padding: 1rem;">
+        <div>
+            <div class="dialoghead">
+                <h2>Swap Owned Schedule Slot</h2>
+                <button type="button" class="x" id="closeSwapDialogBtn">×</button>
+            </div>
+
+            <div id="swapSourceDetails" class="swap-source-box"></div>
+
+            <div class="swap-filters">
+                <label>Room
+                    <select id="swapRoomFilter">
+                        <option value="">All Rooms</option>
+                    </select>
+                </label>
+                <label>Instructor
+                    <select id="swapInstructorFilter">
+                        <option value="">All Instructors</option>
+                    </select>
+                </label>
+                <label>Date
+                    <input id="swapDateFilter" type="date">
+                </label>
+                <label>Time (Starts At or After)
+                    <input id="swapTimeFilter" type="time">
+                </label>
+            </div>
+
+            <div class="swap-cards-grid" id="swapCandidatesGrid">
+                <p style="color:#64748b;font-size:0.78rem;">Loading available slots…</p>
+            </div>
+
+            <div class="buttons" style="margin-top:0.9rem;">
+                <button type="button" id="closeSwapFooterBtn" class="mainContentButton">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script src="../../js/manila-time.js"></script>
+    <script src="../../js/instructorJs/instructor-request-badge.js"></script>
+    <script src="../../js/instructorJs/InstructorRoomTimetable.js"></script>
+</body>
+
+</html>

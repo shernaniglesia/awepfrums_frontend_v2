@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Reservation | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Student Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="StudentDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="StudentCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="StudentRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="StudentEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink active" href="StudentEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'StudentNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="StudentMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="StudentChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">My Equipment Reservations</h2>
+                    <p class="mainContentHeaderSubTitle">Track your equipment reservations.</p>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button type="button" class="mainContentButton" id="refreshBtn"><i class="fas fa-sync-alt"></i>
+                        Refresh</button>
+                    <a class="mainContentButton primary" style="text-decoration: none;"
+                        href="StudentEquipment.html">＋ Reserve Equipment</a>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total</span>
+                    <span class="stat-value" id="statTotal">0</span>
+                </div>
+                <div class="stat-card reserved">
+                    <span class="stat-label">Reserved</span>
+                    <span class="stat-value" id="statReserved">0</span>
+                </div>
+                <div class="stat-card checked-out">
+                    <span class="stat-label">Checked Out</span>
+                    <span class="stat-value" id="statCheckedOut">0</span>
+                </div>
+                <div class="stat-card returned">
+                    <span class="stat-label">Returned</span>
+                    <span class="stat-value" id="statReturned">0</span>
+                </div>
+                <div class="stat-card cancelled">
+                    <span class="stat-label">Cancelled</span>
+                    <span class="stat-value" id="statCancelled">0</span>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="filters">
+                    <input id="searchInput" type="search" placeholder="Search equipment or purpose…">
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="reserved">Reserved</option>
+                        <option value="checked_out">Checked Out</option>
+                        <option value="returned">Returned</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button type="button" class="mainContentButton" id="resetBtn">Reset</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Equipment</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Purpose</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myEquipTbody">
+                            <tr>
+                                <td colspan="6" style="text-align:center;padding:1.5rem;color:#64748b;">Loading
+                                    reservations…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer>
+                    <span id="paginationInfo"></span>
+                    <div>
+                        <button class="mainContentButton" id="prevPageBtn">Previous</button>
+                        <span id="pageNumber">1</span>
+                        <button class="mainContentButton" id="nextPageBtn">Next</button>
+                        <select id="pageSize">
+                            <option>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script src="../../js/manila-time.js"></script>
+    <script src="../../js/studentJs/StudentEquipmentReservation.js"></script>
+</body>
+
+</html>

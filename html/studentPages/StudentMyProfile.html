@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Student Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="StudentDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="StudentCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink" href="StudentRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="StudentEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="StudentEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'StudentNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="StudentMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="StudentChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">My Profile</h2>
+                    <p class="mainContentHeaderSubTitle">View your account details and update your display name.</p>
+                </div>
+                <a class="mainContentButton" href="StudentChangePassword.html" style="text-decoration:none; color: #1e293b; text-align: center;"><i
+                            class="fas fa-lock"></i> Change Password</a>
+            </header>
+
+            <div class="profile-layout">
+                <!-- Account Overview Card -->
+                <section class="profile-card">
+                    <div class="profile-hero">
+                        <div class="profile-hero-avatar" id="cardAvatar">--</div>
+                        <div class="profile-hero-info">
+                            <h3 id="cardFullName">Loading…</h3>
+                            <p id="cardEmail">—</p>
+                        </div>
+                    </div>
+
+                    <div class="meta-list">
+                        <div class="meta-item">
+                            <span class="meta-label">Active Role</span>
+                            <span class="meta-value" id="metaActiveRole">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Assigned Roles</span>
+                            <div class="role-chips" id="metaAssignedRoles">—</div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Account Status</span>
+                            <span class="meta-value" id="metaStatus">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Email Verification</span>
+                            <span class="meta-value" id="metaVerified">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Member Since</span>
+                            <span class="meta-value" id="metaCreatedAt">—</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Edit Profile Form Card -->
+                <section class="profile-card">
+                    <h3 style="margin: 0 0 0.25rem; font-size: 0.98rem; color: #0f172a;">Personal Information</h3>
+                    <p style="margin: 0 0 1rem; font-size: 0.78rem; color: #64748b;">Update your first and last name
+                        shown across schedules, logs, and approvals.</p>
+
+                    <form id="profileForm" novalidate>
+                        <div class="form-group">
+                            <label for="firstNameInput">First Name</label>
+                            <input id="firstNameInput" name="first_name" type="text" required maxlength="100">
+                            <span class="field-error" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastNameInput">Last Name</label>
+                            <input id="lastNameInput" name="last_name" type="text" required maxlength="100">
+                            <span class="field-error" id="lastNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emailInput">Institutional Email</label>
+                            <input id="emailInput" type="email" readonly>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="mainContentButton" id="resetProfileBtn">Reset</button>
+                            <button type="submit" class="primary mainContentButton" id="saveProfileBtn">Save
+                                Changes</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script src="../../js/studentJs/StudentMyProfile.js"></script>
+</body>
+
+</html>
