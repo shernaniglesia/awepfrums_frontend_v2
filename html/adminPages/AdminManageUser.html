@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | AWEPFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/pages.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <nav>
+            <div class="navHeader">
+                <p class="navHeaderTitle">Admin Panel</p>
+                <button id="menuBtn" class="menuBtn">☰</button>
+            </div>
+            <a class="navLink" href="AdminDashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="navLink" href="AdminCalendar.html"><i class="fas fa-calendar"></i>Calendar</a>
+            <a class="navLink active" href="AdminManageUser.html"><i class="fas fa-users"></i>Users</a>
+            <a class="navLink" href="AdminManageRoom.html"><i class="fas fa-door-open"></i>Rooms</a>
+            <a class="navLink" href="AdminManageRoomReservation.html"><i class="fas fa-calendar-check"></i>Room
+                Reservation</a>
+            <a class="navLink" href="AdminManageEquipment.html"><i class="fas fa-boxes"></i>Equipments</a>
+            <a class="navLink" href="AdminManageEquipmentReservation.html"><i class="fas fa-tools"></i>Equipment
+                Reservation</a>
+            <a class="navLink" href="AdminManageSchedule.html"><i class="fas fa-calendar-week"></i>Schedules</a>
+            <a class="navLink" href="AdminManageSemester.html"><i class="fas fa-calendar-alt"></i>Semesters</a>
+            <a class="navLink" href="AdminManageSubject.html"><i class="fas fa-book"></i>Subjects</a>
+            <a class="navLink" href="AdminManageYearSection.html"><i class="fas fa-layer-group"></i>Year & Sections</a>
+            <a class="navLink" href="AdminActivityLogs.html"><i class="fas fa-clipboard-list"></i>Activity Logs</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+        <div id="mainHeader">
+            <div class="mainHeaderLeft">
+                <button id="menuBtn2" class="menuBtn2">☰</button>
+                <h3 class="mainHeaderLeftTitle">AWE-PFRUMS</h3>
+            </div>
+            <div class="mainHeaderRight">
+                <div class="notif-dropdown" id="notifDropdown">
+                    <button class="notif-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle notif menu">
+                        <div class="notif-bell" id="notif-bell">
+                            <i class="fas fa-bell"></i> <span id="notif-count" class="notif-count"></span>
+                        </div>
+                    </button>
+                    <div class="notif-dropdown-menu">
+                        <div class="notif-dropdown-header">Notifications</div>
+                        <button class="markAllAsRead" onclick="markAllAsRead()">Mark all as read <i
+                                class="fas fa-check-circle"></i></button>
+                        <ul id="notif-list"></ul>
+                        <button class="viewAllNotif" onclick="window.location.href = 'AdminNotification.html';">
+                            View All Notifications</button>
+                    </div>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle profile menu">
+                        <div class="profile-avatar" id="profileAvatar">loading...</div>
+                    </button>
+                    <div class="profile-dropdown-menu">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">loading...</div>
+                            <div class="user-details">
+                                <h3 class="user-details-name" id="headerUserName">loading...</h3>
+                                <p class="user-details-role" id="headerUserRole">loading...</p>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <ul class="menu-links">
+                            <li>
+                                <a href="AdminMyProfile.html" class="menu-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AdminChangePassword.html" class="menu-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Change Password</span>
+                                </a>
+                            </li>
+                            <hr class="divider">
+                            <li>
+                                <button id="logout-btn" class="menu-item logout">
+                                    <i class="fas fa-sign-out"></i>Log Out
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainContent">
+            <header class="mainContentHeader">
+                <div>
+                    <h2 class="mainContentHeaderTitle">User Management</h2>
+                    <p class="mainContentHeaderSubTitle">Manage accounts, roles, and access.</p>
+                </div>
+                <button class="mainContentButton primary" id="addBtn">＋ Add user</button>
+            </header>
+
+            <section class="panel">
+                <div class="filters">
+                    <input id="searchInput" type="search" placeholder="Search name or email…">
+                    <select id="roleFilter">
+                        <option value="">All roles</option>
+                        <option value="admin">ADMIN</option>
+                        <option value="instructor">INSTRUCTOR</option>
+                        <option value="student">STUDENT</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="pending">PENDING</option>
+                        <option value="active">ACTIVE</option>
+                        <option value="restricted">RESTRICTED</option>
+                        <option value="archived">ARCHIVED</option>
+                    </select>
+                    <button class="mainContentButton" id="resetFiltersBtn">Reset</button>
+                </div>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Roles</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6">Loading…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer>
+                    <span id="paginationInfo"></span>
+                    <div>
+                        <button class="mainContentButton" id="prevPageBtn">Previous</button>
+                        <span id="pageNumber">1</span>
+                        <button class="mainContentButton" id="nextPageBtn">Next</button>
+                        <select id="pageSize">
+                            <option>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="userDialog">
+        <form id="userForm">
+            <div class="dialoghead">
+                <h2 id="dialogTitle">Add user</h2>
+                <button type="button" class="x" id="closeDialogBtn">×</button>
+            </div>
+            <input type="hidden" id="userId">
+            <div class="grid">
+                <label class="labels">First name<input id="firstName" required maxlength="100"></label>
+                <label>Last name<input id="lastName" required maxlength="100"></label>
+                <label class="wide">Email<input id="email" type="email" required maxlength="150"></label>
+                <label class="wide" id="passwordField" style="position: relative;">Temporary password
+                    <input id="password" type="password" minlength="8">
+                    <small>At least 8 characters. Required for new accounts.</small>
+                    <i class="fas fa-eye-slash toggle-password" data-target="password"
+                        style="position: absolute; right: .7rem; top: 2rem;"></i>
+                </label>
+                <fieldset class="wide">
+                    <legend>Roles (select one or more)</legend>
+                    <label><input type="checkbox" name="roles" value="admin"> Admin</label>
+                    <label><input type="checkbox" name="roles" value="instructor"> Instructor</label>
+                    <label><input type="checkbox" name="roles" value="student"> Student</label>
+                </fieldset>
+                <label class="wide">Initial status
+                    <select id="accountStatus">
+                        <option value="pending">Pending</option>
+                        <option value="active">Active</option>
+                    </select></label>
+            </div>
+            <div class="buttons">
+                <button type="button" class="mainContentButton" id="cancelDialogBtn">Cancel</button>
+                <button class="mainContentButton primary" id="saveUserBtn">Save user</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="confirmDialog">
+        <form method="dialog">
+            <div class="dialoghead">
+                <h2 id="confirmTitle">Confirm action</h2>
+                <button type="button" class="x" id="closeConfirmBtn">×</button>
+            </div>
+            <p id="confirmMessage"></p>
+            <label id="reasonWrap" class="hidden">Restriction reason
+                <textarea id="restrictReason" rows="3" maxlength="500"></textarea>
+            </label>
+            <div class="buttons">
+                <button type="button" class="mainContentButton" id="confirmCancelBtn">Cancel</button>
+                <button type="button" class="mainContentButton primary" id="confirmProceedBtn">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+    <div id="toastRegion" aria-live="polite"></div>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script src="../../js/Pages.js"></script>
+    <script src="../../js/sse-notifications.js"></script>
+    <script src="../../js/adminJs/AdminManageUser.js"></script>
+</body>
+
+</html>

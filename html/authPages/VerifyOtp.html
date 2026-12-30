@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | AWE-PFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/auth.css">
+</head>
+
+<body>
+    <main>
+        <div class="card">
+            <header>
+                <h2 class="title">Enter Verification Code</h2>
+                <p class="subtitle" id="otp-subtitle">We sent a 6-digit verification code to your email.</p>
+            </header>
+
+            <div class="alert" id="otp-alert"></div>
+
+            <form id="otp-form">
+                <div class="form-group">
+                    <label for="otp-code">6-Digit OTP Code</label>
+                    <input type="text" id="otp-code" placeholder="123456" maxlength="6" pattern="\d{6}"
+                        inputmode="numeric" autocomplete="one-time-code" required
+                        style="text-align: center; font-size: 1.5rem; letter-spacing: 0.25rem;">
+                </div>
+
+                <button type="submit" class="submit-btn" id="verify-btn">Verify Code</button>
+            </form>
+
+            <div class="resend">
+                <p style="margin-bottom: 0.5rem;">Didn't receive the code?</p>
+                <button type="button" id="resend-otp-btn" class="resend-btn">
+                    Resend OTP Code
+                </button>
+            </div>
+
+            <footer>
+                <i class="fa fa-arrow-left" aria-hidden="true"></i> <a href="./Login.html" class="link">Back to
+                    Login</a>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script>
+        const email = sessionStorage.getItem('pending_verify_email');
+        const purpose = sessionStorage.getItem('otp_purpose') || 'email_verification';
+
+        if (!email) {
+            window.location.href = './Login.html';
+            throw new Error('No pending verification email.');
+        }
+
+        document.getElementById('otp-subtitle').textContent = `Please enter the 6-digit code sent to ${email}.`;
+
+        const alertBox = document.getElementById('otp-alert');
+        const verifyBtn = document.getElementById('verify-btn');
+        const resendBtn = document.getElementById('resend-otp-btn');
+        let cooldownTimer = null;
+
+        function showOtpAlert(message, isError = false) {
+            alertBox.textContent = message;
+            alertBox.className = isError ? 'alert alert-error' : 'alert';
+            if (!isError) {
+                alertBox.style.display = 'block';
+                alertBox.style.backgroundColor = '#dcfce7';
+                alertBox.style.color = '#166534';
+                alertBox.style.border = '1px solid #bbf7d0';
+            } else {
+                alertBox.style = '';
+            }
+        }
+
+        function startResendCooldown(seconds = 60) {
+            if (cooldownTimer) clearInterval(cooldownTimer);
+
+            let remaining = seconds;
+            resendBtn.disabled = true;
+            resendBtn.style.opacity = '0.6';
+            resendBtn.style.cursor = 'not-allowed';
+            resendBtn.textContent = `Resend OTP in ${remaining}s`;
+
+            cooldownTimer = setInterval(() => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    clearInterval(cooldownTimer);
+                    resendBtn.disabled = false;
+                    resendBtn.style.opacity = '1';
+                    resendBtn.style.cursor = 'pointer';
+                    resendBtn.textContent = 'Resend OTP Code';
+                } else {
+                    resendBtn.textContent = `Resend OTP in ${remaining}s`;
+                }
+            }, 1000);
+        }
+
+        startResendCooldown(60);
+
+        document.getElementById('otp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const code = document.getElementById('otp-code').value.trim();
+            alertBox.className = 'alert';
+            alertBox.textContent = '';
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying...';
+
+            try {
+                await publicApi('/api/auth/verify-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, code, purpose }),
+                });
+
+                sessionStorage.removeItem('pending_verify_email');
+                sessionStorage.removeItem('otp_purpose');
+                alert('Verification successful! You can now sign in.');
+                window.location.href = './Login.html';
+            } catch (error) {
+                showOtpAlert(error.message, true);
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify Code';
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify Code';
+            }
+        });
+
+        resendBtn.addEventListener('click', async () => {
+            alertBox.className = 'alert';
+            alertBox.textContent = '';
+
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Sending new code...';
+
+            try {
+                const data = await publicApi('/api/auth/resend-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, purpose }),
+                });
+
+                showOtpAlert(data.message || 'A new verification code has been sent to your email.');
+                startResendCooldown(60);
+            } catch (error) {
+                showOtpAlert(error.message, true);
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Resend OTP Code';
+            }
+        });
+    </script>
+</body>
+
+</html>

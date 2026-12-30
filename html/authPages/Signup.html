@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | AWE-PFRUMS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/auth.css">
+</head>
+
+<body>
+    <main>
+        <div class="card">
+            <header>
+                <h2 class="title">Student Registration</h2>
+                <p class="subtitle">Create your AWE-Based Physical Facilities Resource Utilization and Management System
+                    account</p>
+            </header>
+
+            <div class="alert" id="signup-alert"></div>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" placeholder="Enter your first name" required>
+                    <div class="errorText" id="firstNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" placeholder="Enter your last name" required>
+                    <div class="errorText" id="lastNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">CBSUA Email Address</label>
+                    <input type="email" id="email" placeholder="john.doe@cbsua.edu.ph" required>
+                    <div class="errorText" id="emailError"></div>
+                </div>
+
+                <div class="form-group" style="margin-top: 0.5rem;">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" placeholder="At least 8 characters" minlength="8" required>
+                    <i class="fas fa-eye toggle-password mata" data-target="password"></i>
+                    <div class="errorText" id="passwordError"></div>
+
+                    <div class="password-checklist" id="passwordChecklist">
+                        <div class="requirement" id="reqLength"><i class="fas fa-circle"></i> Minimum 8 characters</div>
+                        <div class="requirement" id="reqUpper"><i class="fas fa-circle"></i> An uppercase letter</div>
+                        <div class="requirement" id="reqLower"><i class="fas fa-circle"></i> A lowercase letter</div>
+                        <div class="requirement" id="reqNum"><i class="fas fa-circle"></i> A number</div>
+                        <div class="requirement" id="reqSpecial"><i class="fas fa-circle"></i> A special character
+                            (@$!%*?&amp;)</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="signup-btn">Sign Up</button>
+            </form>
+
+            <footer>
+                Already have an account? <a href="./Login.html" class="link">Sign in here</a>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../../js/authJs/auth-guard.js"></script>
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function () {
+                const targetId = this.dataset.target;
+                const field = document.getElementById(targetId);
+                const isPassword = field.type === 'password';
+
+                field.type = isPassword ? 'text' : 'password';
+                this.classList.toggle('fa-eye-slash', isPassword);
+                this.classList.toggle('fa-eye', !isPassword);
+            });
+        });
+
+        const first_name = document.getElementById('first-name');
+        const last_name = document.getElementById('last-name');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+
+        const firstNameError = document.getElementById("firstNameError");
+        const lastNameError = document.getElementById("lastNameError");
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
+
+        function validateFirstName() {
+            if (first_name.value.trim() === "") {
+                firstNameError.textContent = "First Name is required.";
+                return false;
+            }
+            firstNameError.textContent = "";
+            return true;
+        }
+        first_name.addEventListener("input", validateFirstName);
+
+        function validateLastName() {
+            if (last_name.value.trim() === "") {
+                lastNameError.textContent = "Last Name is required.";
+                return false;
+            }
+            lastNameError.textContent = "";
+            return true;
+        }
+        last_name.addEventListener("input", validateLastName);
+
+        const emailPattern = /^[A-Za-z0-9._%+-]+@cbsua\.edu\.ph$/i;
+
+        function validateEmail() {
+            const emailValue = email.value.trim();
+
+            if (emailValue === "") {
+                emailError.textContent = "Email is required.";
+                return false;
+            } else if (!emailPattern.test(emailValue)) {
+                emailError.textContent =
+                    "Please use a valid @cbsua.edu.ph email address.";
+                return false;
+            }
+
+            emailError.textContent = "";
+            return true;
+        }
+
+        function validatePassword() {
+            const val = password.value;
+
+            const hasLength = val.length >= 8;
+            const hasUpper = /[A-Z]/.test(val);
+            const hasLower = /[a-z]/.test(val);
+            const hasNum = /[0-9]/.test(val);
+            const hasSpecial = /[@$!%*?&]/.test(val);
+
+            if (!val.trim()) {
+                passwordError.textContent = "Password is required.";
+            } else if (!(hasLength && hasUpper && hasLower && hasNum && hasSpecial)) {
+                passwordError.textContent = "Password does not meet all requirements.";
+            } else {
+                passwordError.textContent = "";
+            }
+
+            const updateUI = (el, isValid) => {
+                const icon = el.querySelector('i');
+                if (isValid) {
+                    el.className = "requirement valid";
+                    icon.className = "fas fa-check-circle";
+                } else {
+                    el.className = "requirement invalid";
+                    icon.className = "fas fa-times-circle";
+                }
+            };
+
+            if (val.length > 0) {
+                updateUI(reqLength, hasLength);
+                updateUI(reqUpper, hasUpper);
+                updateUI(reqLower, hasLower);
+                updateUI(reqNum, hasNum);
+                updateUI(reqSpecial, hasSpecial);
+            } else {
+                document.querySelectorAll('.requirement').forEach(el => {
+                    el.className = "requirement";
+                    el.querySelector('i').className = "fas fa-circle";
+                });
+            }
+
+            return (hasLength && hasUpper && hasLower && hasNum && hasSpecial);
+        }
+        password.addEventListener("input", validatePassword);
+
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const isFirstNameValid = validateFirstName();
+            const isLastNameValid = validateLastName();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+
+            if (!isFirstNameValid || !isLastNameValid ||
+                !isEmailValid || !isPasswordValid) {
+                return;
+            }
+
+            const alertBox = document.getElementById('signup-alert');
+            const signupBtn = document.getElementById('signup-btn');
+
+            alertBox.className = 'alert';
+            alertBox.textContent = '';
+
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Registering account...';
+
+            try {
+                await publicApi('/api/auth/signup', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        first_name: first_name.value.trim(),
+                        last_name: last_name.value.trim(),
+                        email: email.value.trim(),
+                        password: password.value
+                    }),
+                });
+
+                sessionStorage.setItem(
+                    'pending_verify_email',
+                    email.value.trim()
+                );
+
+                sessionStorage.setItem(
+                    'otp_purpose',
+                    'email_verification'
+                );
+
+                window.location.href = './VerifyOtp.html';
+
+            } catch (error) {
+                alertBox.className = 'alert alert-error';
+                alertBox.textContent = error.message;
+
+                signupBtn.disabled = false;
+                signupBtn.textContent = 'Sign Up';
+            }
+        });
+
+    </script>
+</body>
+
+</html>

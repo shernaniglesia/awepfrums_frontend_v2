@@ -1,0 +1,251 @@
+:root {
+    --primary: #14532d;
+    --primary-hover: #166534;
+    /* CBSUA Deep Green */
+    --primary-light: #166534;
+    --accent: #eab308;
+    /* CBSUA Gold */
+    --bg-page: #f4f6f8;
+    --bg-card: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.card {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 420px;
+    padding: 2.25rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+}
+
+header .title {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+header p.subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.15rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.link {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.link:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+.toggle-password {
+    position: absolute;
+    right: .5rem;
+    top: 67%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--gray-text);
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.mata {
+    position: absolute;
+    right: .5rem;
+    top: 25%;
+    transform: translateY(-50%);
+}
+
+.toggle-password:hover {
+    color: var(--primary);
+}
+
+footer {
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.alert-error {
+    display: block;
+    background-color: #fef2f2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+
+.errorText {
+    font-size: 0.85rem;
+    color: var(--danger);
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.password-checklist {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    padding-left: 5px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+.requirement i {
+    font-size: 0.75rem;
+}
+
+.requirement.valid {
+    color: var(--primary-hover);
+}
+
+.requirement.invalid {
+    color: var(--danger);
+}
+
+.resend {
+    margin-top: 1rem;
+}
+
+.resend-btn {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.role-option-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.role-option-btn:hover {
+    border-color: var(--primary);
+    background-color: #f0fdfa;
+    color: var(--primary);
+}
