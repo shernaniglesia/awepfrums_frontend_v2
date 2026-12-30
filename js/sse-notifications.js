@@ -1,5 +1,5 @@
 (function () {
-    const API_BASE_URL = 'http://localhost:3000';
+    const API_BASE_URL = 'https://awepfrums-backend-v2.onrender.com';
 
     let eventSource = null;
     let reconnectTimer = null;
