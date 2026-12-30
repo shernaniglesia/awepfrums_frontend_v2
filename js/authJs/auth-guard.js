@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'https://awepfrums-backend-v2.onrender.com';
 
 const ROLE_DASHBOARDS = {
     admin: '../../html/adminPages/AdminDashboard.html',
