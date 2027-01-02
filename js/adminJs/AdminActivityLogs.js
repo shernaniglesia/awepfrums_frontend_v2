@@ -102,20 +102,6 @@ function bindEvents() {
         loadLogs();
     };
 
-    // $('logsTableBody').onclick = (e) => {
-    //     const btn = e.target.closest('button[data-action="inspect"]');
-    //     if (!btn) return;
-    //     const entry = state.logs.find((item) => String(item.id) === btn.dataset.id);
-    //     if (!entry) return;
-
-    //     const payload = entry.parsed_details !== undefined ? entry.parsed_details : entry.details;
-    //     $('detailsPre').textContent =
-    //         typeof payload === 'object' && payload !== null
-    //             ? JSON.stringify(payload, null, 2)
-    //             : String(payload ?? 'No additional details recorded.');
-    //     $('detailsDialog').showModal();
-    // };
-
     $('closeDetailsBtn').onclick = $('closeDetailsFooterBtn').onclick = () => {
         $('detailsDialog').close();
     };
